@@ -114,6 +114,42 @@ kbd {
 .topics-level { font-size: 0.85rem; font-weight: 600; margin-right: 0.25rem; }
 .history { margin-top: 2.5rem; }
 
+/* режим интервьюера */
+.interviewer { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem; border-color: #b9cdf5; }
+.interviewer p { margin: 0; max-width: 720px; }
+.free-layout { display: grid; grid-template-columns: 360px 1fr; gap: 1rem; align-items: start; }
+.picker { position: sticky; top: 4.2rem; padding: 0.75rem; display: flex; flex-direction: column; max-height: calc(100vh - 5.5rem); }
+.picker-filters { display: flex; flex-direction: column; gap: 0.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+.search { width: 100%; padding: 0.45rem 0.6rem; border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+.chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.picker-list { overflow-y: auto; margin-top: 0.25rem; }
+.picker-group { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); margin: 0.75rem 0 0.25rem; }
+.picker-row { display: flex; align-items: center; gap: 0.25rem; border-radius: 8px; }
+.picker-row:hover { background: #f5f7fa; }
+.picker-row.current { background: var(--accent-soft); }
+.picker-row.done .picker-title { color: var(--muted); }
+.picker-q { flex: 1; display: flex; gap: 0.4rem; align-items: baseline; text-align: left; border: 0; background: none; padding: 0.35rem 0.4rem; cursor: pointer; font-size: 0.88rem; min-width: 0; }
+.picker-title { line-height: 1.35; }
+.badge { flex: none; font-size: 0.72rem; padding: 0.05rem 0.4rem; border-radius: 999px; background: #eef0f4; white-space: nowrap; }
+.badge.r0 { background: var(--r0-soft); color: var(--r0); }
+.badge.r1 { background: var(--r1-soft); color: #9a6307; }
+.badge.r2 { background: var(--r2-soft); color: var(--r2); }
+.badge.colleague, .tag.colleague { background: #efe9fb; color: #6941c6; }
+.colleague-btn { flex: none; border: 1px solid transparent; background: none; border-radius: 6px; cursor: pointer; padding: 0.1rem 0.3rem; opacity: 0.35; }
+.colleague-btn:hover { opacity: 0.8; border-color: var(--border); }
+.colleague-btn.on { opacity: 1; background: #efe9fb; border-color: #d6c8f5; }
+.dot.wide { width: auto; padding: 0 0.5rem; border-radius: 999px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; }
+.dot.colleague { border-color: #9e77ed; border-style: dotted; }
+.question.empty h2 { margin-bottom: 0.25rem; }
+.notes { width: 100%; margin-top: 0.75rem; padding: 0.55rem 0.7rem; border: 1px solid var(--border); border-radius: 8px; font: inherit; font-size: 0.92rem; resize: vertical; }
+.recommend { margin-top: 1.25rem; padding: 1rem; border-radius: 10px; background: var(--accent-soft); }
+.recommend h3 { margin-bottom: 0.6rem; }
+.recommend-main { font-size: 1rem; text-align: left; }
+.recommend p { margin: 0.4rem 0 0.6rem; }
+.code.light { background: rgba(255, 255, 255, 0.2); color: #fff; }
+.chip.recommended { border-width: 2px; font-weight: 600; }
+.result-notes { font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; white-space: pre-wrap; }
+
 /* tables */
 .table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin: 1rem 0; }
 .table th, .table td { padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.92rem; }
@@ -206,6 +242,12 @@ kbd {
 .md table { border-collapse: collapse; margin: 0.75rem 0; font-size: 0.9rem; display: block; overflow-x: auto; }
 .md th, .md td { border: 1px solid var(--border); padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
 .md th { background: #f9fafb; }
+
+@media (max-width: 900px) {
+  .free-layout { grid-template-columns: 1fr; }
+  .picker { position: static; max-height: 45vh; }
+  .interviewer { flex-direction: column; align-items: flex-start; }
+}
 
 @media (max-width: 640px) {
   .question-main { flex-direction: column-reverse; gap: 0.5rem; }

@@ -13,6 +13,9 @@ const weak = computed(() =>
   result.value.items.filter((i) => i.skipped || i.rating == null || i.rating < 2).map((i) => i.code),
 )
 const opened = ref(null)
+const free = computed(() => result.value?.mode === 'free')
+
+const openedItem = computed(() => result.value?.items.find((i) => i.code === opened.value))
 
 function ratingText(i) {
   if (i.skipped) return 'пропущен'
@@ -57,9 +60,13 @@ function repeatAll() {
         <span class="tile-value">{{ formatDuration(summary.avgMs) }}</span>
         <span class="tile-label">в среднем на вопрос</span>
       </div>
-      <div class="tile">
+      <div v-if="!free" class="tile">
         <span class="tile-value">{{ summary.hints }}</span>
         <span class="tile-label">подсказок</span>
+      </div>
+      <div v-if="summary.colleague" class="tile">
+        <span class="tile-value">{{ summary.colleague }}</span>
+        <span class="tile-label">задали коллеги</span>
       </div>
       <div v-if="summary.skipped" class="tile">
         <span class="tile-value">{{ summary.skipped }}</span>
@@ -81,16 +88,20 @@ function repeatAll() {
           <th>#</th>
           <th>Вопрос</th>
           <th>Время</th>
-          <th>Подсказка</th>
+          <th v-if="!free">Подсказка</th>
           <th>Оценка</th>
         </tr>
       </thead>
       <tbody>
         <tr v-for="(i, idx) in result.items" :key="i.code" class="clickable" @click="opened = i.code">
           <td>{{ idx + 1 }}</td>
-          <td><span class="code">{{ i.code }}</span> {{ data.byCode[i.code]?.title ?? 'вопрос удалён из базы' }}</td>
-          <td>{{ formatDuration(i.timeMs) }}</td>
-          <td>{{ i.hint ? '💡 да' : '' }}</td>
+          <td>
+            <span class="code">{{ i.code }}</span> {{ data.byCode[i.code]?.title ?? 'вопрос удалён из базы' }}
+            <span v-if="i.byColleague" class="tag colleague">👥 коллега</span>
+            <div v-if="i.notes?.trim()" class="result-notes">{{ i.notes }}</div>
+          </td>
+          <td>{{ i.byColleague ? '—' : formatDuration(i.timeMs) }}</td>
+          <td v-if="!free">{{ i.hint ? '💡 да' : '' }}</td>
           <td><span class="score" :class="i.skipped ? 'skipped' : `r${i.rating}`">{{ ratingText(i) }}</span></td>
         </tr>
       </tbody>
@@ -113,6 +124,7 @@ function repeatAll() {
       :title="`${opened}. ${data.byCode[opened].title}`"
       @close="opened = null"
     >
+      <p v-if="openedItem?.notes?.trim()" class="result-notes"><b>Заметки:</b> {{ openedItem.notes }}</p>
       <MarkdownBlock :source="data.byCode[opened].answer" />
       <template v-if="data.byCode[opened].followups">
         <h3>Уточняющие</h3>

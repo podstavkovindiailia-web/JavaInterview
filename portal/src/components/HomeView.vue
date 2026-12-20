@@ -5,6 +5,7 @@ import { LEVEL_NAMES } from '../parser.js'
 import {
   state,
   startSession,
+  startFreeSession,
   resumeActive,
   discardActive,
   openResult,
@@ -24,6 +25,11 @@ const activeInfo = computed(() => {
   const done = s.items.filter((i) => i.answered).length
   return { title: s.title, done, total: s.items.length }
 })
+
+function startFree() {
+  if (state.active && !confirm('Незавершённая сессия будет сброшена. Начать новую?')) return
+  startFreeSession()
+}
 
 function startRoute(route) {
   if (state.active && !confirm('Незавершённая сессия будет сброшена. Начать новую?')) return
@@ -104,6 +110,18 @@ function removeResult(id) {
       {{ showTips ? 'Скрыть' : 'Как идти по маршруту' }}
     </button>
     <MarkdownBlock v-if="showTips" class="tips" :source="data.tips" />
+  </section>
+
+  <section class="card interviewer">
+    <div>
+      <h2>🎙 Режим интервьюера</h2>
+      <p class="muted">
+        Свободный выбор вопросов из всей базы. Таймер запускается, когда вы озвучили вопрос. Ответ открывается по
+        кнопке. После ответа кандидата портал рекомендует следующий вопрос. Вопросы коллег отмечаются 👥, чтобы не
+        повторяться, и их карточку тоже можно заполнить.
+      </p>
+    </div>
+    <button class="btn primary big" @click="startFree">Начать собеседование</button>
   </section>
 
   <section class="routes">
