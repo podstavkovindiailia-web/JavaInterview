@@ -14,7 +14,6 @@ import {
 } from '../store.js'
 import { formatDate, formatDuration, plural } from '../format.js'
 import MarkdownBlock from './MarkdownBlock.vue'
-import { exportPdf } from '../print.js'
 
 const withReserve = reactive({})
 const expanded = reactive({})
@@ -30,23 +29,6 @@ const activeInfo = computed(() => {
 function startFree() {
   if (state.active && !confirm('Незавершённая сессия будет сброшена. Начать новую?')) return
   startFreeSession()
-}
-
-function exportRoute(route) {
-  exportPdf({
-    title: `Маршрут ${route.num}. ${route.title}`,
-    subtitle: [route.goal, `${route.codes.length} вопросов, ~${route.minutes} мин`].filter(Boolean).join(' · '),
-    entries: [...route.codes, ...route.reserve].map((code) => ({ code })),
-  })
-}
-
-function exportAll() {
-  exportPdf({
-    title: 'Вопросы к собеседованию Java-разработчика',
-    subtitle: `Junior, Middle, Senior · ${data.questions.length} вопросов с ответами`,
-    entries: data.questions.map((q) => ({ code: q.code })),
-    grouped: true,
-  })
 }
 
 function startRoute(route) {
@@ -124,13 +106,9 @@ function removeResult(id) {
       ответ, после ответа оцените себя по шкале 0–2. Всего в базе {{ data.questions.length }}
       {{ plural(data.questions.length, 'вопрос', 'вопроса', 'вопросов') }}.
     </p>
-    <div class="row">
-      <button class="link" @click="showTips = !showTips">
-        {{ showTips ? 'Скрыть' : 'Как идти по маршруту' }}
-      </button>
-      <span class="muted">·</span>
-      <button class="link" @click="exportAll">Все вопросы с ответами в PDF</button>
-    </div>
+    <button class="link" @click="showTips = !showTips">
+      {{ showTips ? 'Скрыть' : 'Как идти по маршруту' }}
+    </button>
     <MarkdownBlock v-if="showTips" class="tips" :source="data.tips" />
   </section>
 
@@ -171,10 +149,7 @@ function removeResult(id) {
           <input v-model="withReserve[route.id]" type="checkbox" />
           + резерв ({{ route.reserve.join(', ') }})
         </label>
-        <div class="row">
-          <button class="btn ghost" title="Вопросы маршрута и резерва с ответами" @click="exportRoute(route)">PDF</button>
-          <button class="btn primary" @click="startRoute(route)">Начать</button>
-        </div>
+        <button class="btn primary" @click="startRoute(route)">Начать</button>
       </div>
     </article>
 

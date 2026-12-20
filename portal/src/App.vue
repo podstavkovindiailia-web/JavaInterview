@@ -7,7 +7,6 @@ import SessionView from './components/SessionView.vue'
 import ResultsView from './components/ResultsView.vue'
 import ModalDialog from './components/ModalDialog.vue'
 import MarkdownBlock from './components/MarkdownBlock.vue'
-import PrintView from './components/PrintView.vue'
 
 const modal = ref(null) // 'cheatsheet' | 'scale'
 </script>
@@ -27,8 +26,6 @@ const modal = ref(null) // 'cheatsheet' | 'scale'
     <ResultsView v-else-if="state.view === 'results'" />
     <HomeView v-else />
   </main>
-
-  <PrintView />
 
   <ModalDialog v-if="modal === 'cheatsheet'" title="Шпаргалка" @close="modal = null">
     <MarkdownBlock :source="data.cheatsheet" />

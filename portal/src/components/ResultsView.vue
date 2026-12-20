@@ -6,7 +6,6 @@ import { state, summarize, startSession, goHome } from '../store.js'
 import { formatDate, formatDuration } from '../format.js'
 import ModalDialog from './ModalDialog.vue'
 import MarkdownBlock from './MarkdownBlock.vue'
-import { exportPdf } from '../print.js'
 
 const result = computed(() => state.history.find((h) => h.id === state.resultId))
 const summary = computed(() => summarize(result.value.items))
@@ -21,24 +20,6 @@ const openedItem = computed(() => result.value?.items.find((i) => i.code === ope
 function ratingText(i) {
   if (i.skipped) return 'пропущен'
   return i.rating == null ? '—' : String(i.rating)
-}
-
-function exportResult() {
-  const s = summary.value
-  const tiles = [
-    { value: `${s.score} / ${s.max} (${s.percent}%)`, label: 'баллов' },
-    { value: formatDuration(s.totalMs), label: 'чистое время ответов' },
-    { value: formatDuration(s.avgMs), label: 'в среднем на вопрос' },
-  ]
-  if (!free.value) tiles.push({ value: s.hints, label: 'подсказок' })
-  if (s.colleague) tiles.push({ value: s.colleague, label: 'задали коллеги' })
-  if (s.skipped) tiles.push({ value: s.skipped, label: 'пропущено' })
-  exportPdf({
-    title: `Итог собеседования: ${result.value.title}`,
-    subtitle: `${formatDate(result.value.startedAt)} – ${formatDate(result.value.finishedAt)}`,
-    summary: tiles,
-    entries: result.value.items,
-  })
 }
 
 function confirmReplace() {
@@ -134,7 +115,6 @@ function repeatAll() {
       <button v-if="weak.length" class="btn primary" @click="repeatWeak">
         Повторить слабые ({{ weak.length }})
       </button>
-      <button class="btn" @click="exportResult">Экспорт в PDF</button>
       <button class="btn" @click="repeatAll">Пройти заново</button>
       <button class="btn ghost" @click="goHome">К маршрутам</button>
     </div>
